@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ERPSystemProject", "ERPSystemProject\ERPSystemProject.csproj", "{7C79E065-0F13-40FF-B3E2-E602EED96F60}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ERPProject_Model", "ERPProject_Model\ERPProject_Model.csproj", "{9AC828DF-1952-43E4-8EBE-8F1FB06DFD12}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ERPProject_Services", "ERPProject_Services\ERPProject_Services.csproj", "{1413BF63-9E70-4564-9B24-2E77630BA15B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7C79E065-0F13-40FF-B3E2-E602EED96F60}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C79E065-0F13-40FF-B3E2-E602EED96F60}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C79E065-0F13-40FF-B3E2-E602EED96F60}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C79E065-0F13-40FF-B3E2-E602EED96F60}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9AC828DF-1952-43E4-8EBE-8F1FB06DFD12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9AC828DF-1952-43E4-8EBE-8F1FB06DFD12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9AC828DF-1952-43E4-8EBE-8F1FB06DFD12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9AC828DF-1952-43E4-8EBE-8F1FB06DFD12}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1413BF63-9E70-4564-9B24-2E77630BA15B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1413BF63-9E70-4564-9B24-2E77630BA15B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1413BF63-9E70-4564-9B24-2E77630BA15B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1413BF63-9E70-4564-9B24-2E77630BA15B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

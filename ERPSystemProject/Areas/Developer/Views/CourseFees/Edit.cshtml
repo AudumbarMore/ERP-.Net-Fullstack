@@ -1,0 +1,57 @@
+﻿@using ERPProject_Model
+@model CourseFeesModel
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/DeveloperLayout.cshtml";
+}
+
+<div class="card-header bg-gradient text-dark d-flex justify-content-between align-items-center">
+    <h2 class="mb-0">Edit Course</h2>
+    <a asp-action="Index" class="btn btn-sm btn-dark">Back to Course List</a>
+</div>
+
+<form asp-action="Edit" method="post" class="mt-4">
+    @Html.HiddenFor(model => model.FeesId)
+    @Html.HiddenFor(model => model.CourseId)
+
+    <div class="form-group">
+        <label>Course Name</label>
+        <input type="text" class="form-control" value="@Model.CourseName" disabled />
+    </div>
+
+    <div class="form-group">
+        <label>Course Code</label>
+        <input type="text" class="form-control" value="@Model.CourseCode" disabled />
+    </div>
+
+    <div class="form-group">
+        <label>Description</label>
+        <input type="text" class="form-control" value="@Model.Description" disabled />
+    </div>
+
+    <div class="form-group">
+        <label>Fees Mode</label>
+        @Html.TextBoxFor(model => model.FeesMode, new { @class = "form-control", placeholder = "Enter Fees Mode" })
+        @Html.ValidationMessageFor(model => model.FeesMode, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Fees Amount</label>
+        @Html.TextBoxFor(model => model.FeesAmount, new { @class = "form-control", type = "number", step = "0.01", placeholder = "Enter Fees Amount" })
+        @Html.ValidationMessageFor(model => model.FeesAmount, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>GST</label>
+        @Html.TextBoxFor(model => model.Gst, new { @class = "form-control", type = "number", step = "0.01", placeholder = "Enter GST" })
+        @Html.ValidationMessageFor(model => model.Gst, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+    @if (!string.IsNullOrEmpty(ViewBag.msg as string))
+    {
+        <div class="alert alert-success mt-3">@ViewBag.msg</div>
+    }
+</form>

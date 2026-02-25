@@ -1,0 +1,185 @@
+﻿@using ERPProject_Model
+@model CourseFeesModel
+@{
+    ViewData["Title"] = "Course Fees";
+    Layout = "~/Views/Shared/DeveloperLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center fw-bold fs-5">
+            Course Fees Management
+        </div>
+
+        <div class="card-body bg-light rounded-bottom-4">
+            <div class="row mb-3 align-items-center">
+                <div class="col-md-4 mb-2">
+                    <label class="form-label fw-semibold">Course Name</label>
+                    @Html.DropDownList("ddcourse", ViewBag.course as SelectList, "Select Course",
+                    new { @class = "form-select shadow-sm", @onchange = "GetCourse()" })
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label fw-semibold">Course Code</label>
+                    <input type="text" id="txtccode" class="form-control text-center shadow-sm" disabled />
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-semibold">Description</label>
+                    <input type="text" id="txtdes" class="form-control shadow-sm" disabled />
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-semibold">Fees Mode</label><br />
+                    <div class="d-flex gap-3 ms-2">
+                        <div class="form-check">
+                            <input type="radio" id="txtfmode" name="feeMode" value="Lumsum" class="form-check-input" />
+                            <label for="txtfmode" class="form-check-label">Lumsum</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="radio" id="txtmode1" name="feeMode" value="Installement" class="form-check-input" />
+                            <label for="txtmode1" class="form-check-label">Installment</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <label class="form-label fw-semibold">Fee Amount</label>
+                    <input type="text" id="txtfamount" class="form-control shadow-sm" placeholder="Enter amount" />
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label fw-semibold">GST (%)</label>
+                    <input type="text" id="txtgst" class="form-control shadow-sm" value="18" readonly />
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button class="btn btn-success w-100 rounded-pill shadow-sm" onclick="SubmitCourse()">Submit</button>
+                </div>
+            </div>
+
+            <hr class="border-secondary opacity-50" />
+
+            <h5 class="text-success text-center fw-semibold">@ViewBag.msg</h5>
+
+            <div class="table-responsive mt-3">
+                @{
+                    var lst = (List<CourseFeesModel>)ViewData["CourseFees"];
+                }
+                <table class="table table-hover table-bordered text-center align-middle shadow-sm">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>FeesId</th>
+                            <th>CourseId</th>
+                            <th>CourseName</th>
+                            <th>CourseCode</th>
+                            <th>Description</th>
+                            <th>FeesMode</th>
+                            <th>FeesAmount</th>
+                            <th>Gst</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbldata">
+                        @foreach (var item in lst)
+                        {
+                            <tr>
+                                <td>@item.FeesId</td>
+                                <td>@item.CourseId</td>
+                                <td>@item.CourseName</td>
+                                <td>@item.CourseCode</td>
+                                <td>@item.Description</td>
+                                <td>@item.FeesMode</td>
+                                <td>@item.FeesAmount</td>
+                                <td>@item.Gst</td>
+                                <td>
+                                    <a href="/Developer/CourseFees/Edit/@item.FeesId" class="btn btn-warning btn-sm">Edit</a>
+                                    <a href="/Developer/CourseFees/Delete/@item.FeesId"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Are you sure you want to delete this course?');">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var cname = "";
+    var courseId = 0;
+    var CourseCode = "";
+    var Description = "";
+
+    async function GetCourse() {
+        courseId = document.getElementById("ddcourse").value;
+        if (!courseId) return;
+
+        try {
+            const result = await fetch("/Developer/CourseFees/GetCourse/" + encodeURIComponent(courseId));
+
+            if (!result.ok) {
+                console.error("Fetch failed:", result.status);
+                alert("Could not fetch course details.");
+                return;
+            }
+
+            const c = await result.json();
+            console.log("Response from server:", c);
+
+            cname = c.CourseName ?? c.courseName ?? "";
+            CourseCode = c.CourseCode ?? c.courseCode ?? "";
+            Description = c.Description ?? c.description ?? "";
+
+            document.getElementById("txtccode").value = CourseCode;
+            document.getElementById("txtdes").value = Description;
+
+        } catch (err) {
+            console.error("Error fetching course:", err);
+            alert("Error fetching course details.");
+        }
+    }
+
+    async function SubmitCourse() {
+        const selectedCourseId = document.getElementById("ddcourse").value;
+        const selectedCourseName = document.getElementById("ddcourse").options[document.getElementById("ddcourse").selectedIndex].text;
+
+        const code = document.getElementById("txtccode").value;
+        const des = document.getElementById("txtdes").value;
+        const modeElement = document.querySelector('input[name="feeMode"]:checked');
+        const mode = modeElement ? modeElement.value : "";
+        const amt = parseFloat(document.getElementById("txtfamount").value);
+        const gst = parseFloat(document.getElementById("txtgst").value);
+
+        if (!selectedCourseId || !mode || isNaN(amt) || amt <= 0 || isNaN(gst)) {
+            alert("Please fill all fields properly.");
+            return;
+        }
+
+        const entry = {
+            CourseId: selectedCourseId,
+            CourseName: selectedCourseName,
+            CourseCode: code,
+            Description: des,
+            FeesMode: mode,
+            FeesAmount: amt,
+            Gst: gst
+        };
+
+        const result = await fetch("/Developer/CourseFees/AddCourseFees", {
+                method: 'POST',
+            body: JSON.stringify(entry),
+            headers: { "Content-Type": "application/json" }
+        });
+            console.log("POST status:", result.status);
+    const text = await result.text();
+    console.log("Server response:", text);
+
+        if (result.ok) {
+            alert("Course Fee added successfully.");
+            location.reload();
+        } else {
+            const msg = await result.text();
+            alert("Failed to add: " + msg);
+        }
+    }
+</script>

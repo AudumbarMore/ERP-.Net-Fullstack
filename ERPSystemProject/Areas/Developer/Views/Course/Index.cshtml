@@ -1,0 +1,82 @@
+﻿@using ERPProject_Model
+@model CourseModel
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/DeveloperLayout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center fw-bold">
+                    Add New Course
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm())
+                    {
+                        <table class="table table-bordeless">
+                            <tr>
+                                <td class="fw-semibold">Course Name</td>
+                                <td>@Html.TextBoxFor(e=>e.CourseName,new{@class="form-control",placeholder="Enter Course Name"})</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Course Code</td>
+                                <td>@Html.TextBoxFor(e=>e.CourseCode,new{@class="form-control",placeholder="Enter Course Code"})</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-Semibold">Description</td>
+                                <td>@Html.TextBoxFor(e=>e.Description,new{@class="form-control",placeholder="Enter Description"})</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="text-center">
+                                    <input type="submit" value="Submit" class="btn btn-success px-4 rounded-pill"/>
+                                </td>
+                            </tr>
+                        </table>
+                    }
+                    <h5 class="text-success text-center mt-2">@ViewBag.msg</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-secondary text-white text-center fw-bold">
+                    Course List
+                </div>
+                <div class="card-body">
+                    @{
+                        var lst = (List<CourseModel>)ViewData["courses"];
+                    }
+                    <table class="table table-striped table-hover table-bordered align-middle text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Course Id</th>
+                                <th>Course Name</th>
+                                <th>Course Code</th>
+                                <th>Description</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach(var item in lst){
+                                <tr>
+                                    <td>@item.CourseId</td>
+                                    <td>@item.CourseName</td>
+                                    <td>@item.CourseCode</td>
+                                    <td>@item.Description</td>
+                                    <td><a href="/Developer/Course/Edit/@item.CourseId" class="btn btn-warning btn-sm">Edit</a>
+                                        <a href="/Developer/Course/Delete/@item.CourseId" class="btn btn-danger btn-sm" 
+                                        onclick="return confirm('Are you sure you want to delete this Course?');">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                

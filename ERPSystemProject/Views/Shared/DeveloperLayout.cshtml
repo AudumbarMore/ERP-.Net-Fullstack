@@ -1,0 +1,52 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeveloperLayout</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+        <div class="container-fluid">
+            <a href="#" class="navbar-brand"><h2><b>Developer</b></h2></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="flex-grow-1">
+        <div class="row g-0">
+            <div class="col-md-2 bg-light min-vh-100 p-3">
+                <nav class="nav flex-column">
+                    <a asp-controller="Course" asp-action="Index" class="nav-item nav-link">Course</a>
+                    <a asp-controller="CourseFees" asp-action="Index" class="nav-item nav-link">Course Fees</a>
+                    <a asp-controller="Topic" asp-action="Index" class="nav-item nav-link">Topic</a>
+                    <a asp-controller="TopicContent" asp-action="Index" class="nav-item nav-link">Topic Content</a>
+
+                </nav>
+            </div>
+
+            
+            <div class="col-md-10 p-3">
+                <main>
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="bg-light text-center py-3 mt-auto">
+        <small>&copy; My Footer</small>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

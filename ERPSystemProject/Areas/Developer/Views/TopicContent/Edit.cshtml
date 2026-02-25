@@ -1,0 +1,97 @@
+﻿@using ERPProject_Model
+@model IEnumerable<TopicModel>
+
+@{
+    ViewData["Title"] = "Topic Content";
+    Layout = "~/Views/Shared/DeveloperLayout.cshtml";
+    var contentList = ViewData["TopicContent"] as List<TopicContentModel>;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center fw-bold">
+                    Add Topic Content
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("AddTopicContent", "TopicContent", FormMethod.Post, new { area = "Developer" }))
+                    {
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Select Topic(s)</label>
+                            <div class="border rounded p-2" style="max-height:150px; overflow-y:auto;">
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var t in Model)
+                                    {
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" name="TopicIds" value="@t.TopicId" id="topic_@t.TopicId" />
+                                            <label class="form-check-label" for="topic_@t.TopicId">@t.TopicName</label>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No topics found</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Content Name</label>
+                            <input type="text" name="ContentName" class="form-control" placeholder="Enter content name" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Description</label>
+                            <textarea name="Description" class="form-control" rows="3" placeholder="Enter description" required></textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-success rounded-pill px-4">Add</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Right side: List of Topic Contents -->
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-secondary text-white text-center fw-bold">
+                    Topic Content List
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Topic Name</th>   <!-- Now displays correctly -->
+                                <th>Content Name</th>
+                                <th>Description</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in (List<TopicContentModel>)ViewData["TopicContent"])
+                            {
+                                <tr>
+                                    <td>@item.ContentId</td>
+                                    <td>@item.TopicName</td>       <!-- TopicName fetched from SP -->
+                                    <td>@item.ContentName</td>
+                                    <td>@item.Description</td>
+                                    <td>
+                                        <a href="/Developer/TopicContent/Edit/@item.ContentId" class="btn btn-warning btn-sm">Edit</a>
+                                        <a href="/Developer/TopicContent/Delete/@item.ContentId" class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Are you sure?');">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
